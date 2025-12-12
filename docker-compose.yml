@@ -1,0 +1,25 @@
+services:
+    discounts:
+        container_name: cliente_descuentos
+        build:
+            context: ./dis-client
+            args:
+                DF_BACK_URL: "http://localhost:8081/api/descuento"
+        image: client:latest-v4
+        ports:
+            - "3000:80"
+        networks:
+            - i2ex-iueh-net
+
+    calculator:
+        container_name: servicio_descuentos
+        build: ./dis-server
+        image: calculator:latest-v4
+        ports:
+            - "8081:8080"
+        networks:
+            - i2ex-iueh-net
+
+networks:
+    i2ex-iueh-net:
+        driver: bridge
